@@ -1,0 +1,5 @@
+{
+  "name": "Emotion Song Suggester",
+  "description": "Upload a photo to detect the primary emotion and get personalized song recommendations powered by the Gemini API.",
+  "requestFramePermissions": []
+}

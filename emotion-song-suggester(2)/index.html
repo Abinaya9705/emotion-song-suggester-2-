@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emotion Song Suggester</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg-color: #f0f2f5;
+        --bg-color-translucent: rgba(240, 242, 245, 0.5);
+        --text-color-primary: #1c1c1e;
+        --text-color-secondary: #6b7280;
+        --text-color-accent: #8a3ffc;
+        --panel-bg: rgba(255, 255, 255, 0.6);
+        --panel-border: rgba(255, 255, 255, 0.8);
+        --shadow-color: rgba(0, 0, 0, 0.1);
+        --button-bg: #8a3ffc;
+        --button-text: #ffffff;
+        --button-hover-bg: #7b2ffc;
+        --disabled-bg: #e5e7eb;
+        --disabled-text: #9ca3af;
+        --input-bg: #ffffff;
+        --input-border: #d1d5db;
+        --icon-color: #9ca3af;
+      }
+
+      html[data-theme='dark'] {
+        --bg-color: #121212;
+        --bg-color-translucent: rgba(18, 18, 18, 0.5);
+        --text-color-primary: #e5e5e5;
+        --text-color-secondary: #a0a0a0;
+        --text-color-accent: #a56eff;
+        --panel-bg: rgba(30, 30, 30, 0.6);
+        --panel-border: rgba(255, 255, 255, 0.1);
+        --shadow-color: rgba(0, 0, 0, 0.3);
+        --button-bg: #a56eff;
+        --button-text: #121212;
+        --button-hover-bg: #b589ff;
+        --disabled-bg: #2a2a2a;
+        --disabled-text: #505050;
+        --input-bg: #1e1e1e;
+        --input-border: #3a3a3a;
+        --icon-color: #6b7280;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color-primary);
+        transition: background-color 0.3s ease, color 0.3s ease;
+        overflow-x: hidden;
+      }
+
+      #root {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        background-image: 
+          radial-gradient(circle at 10% 20%, rgba(165, 110, 255, 0.2), transparent 40%),
+          radial-gradient(circle at 80% 90%, rgba(138, 63, 252, 0.2), transparent 40%);
+      }
+      
+      .fade-in {
+        animation: fadeIn 0.5s ease-in-out forwards;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      .slide-in-bottom {
+        animation: slideInBottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      }
+      
+      @keyframes slideInBottom {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+      }
+    </style>
+    <script>
+      // Avoids theme flash
+      (function() {
+        try {
+          const theme = localStorage.getItem('theme') || 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://aistudiocdn.com/react@^19.2.0",
+          "react/": "https://aistudiocdn.com/react@^19.2.0/",
+          "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+          "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.1"
+        }
+      }
+    </script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
